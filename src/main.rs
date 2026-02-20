@@ -1,3 +1,6 @@
+mod hardware;
+use hardware::memory::Memory;
+
 enum ConditionalFlags {
     FL_POS = 1 << 0, /* P */
     FL_ZRO = 1 << 1, /* Z */
@@ -61,10 +64,8 @@ enum Opcodes {
     OP_TRAP,   /* execute trap */
 }
 
-const MEMORY_MAX: usize = 1 << 16;
-
 fn main() {
-    let mut memory: [u16; MEMORY_MAX] = [0; MEMORY_MAX];
+    let mut memory = Memory::new();
     let mut registers = Registers::new();
 
     while (true) {
